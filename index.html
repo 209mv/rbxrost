@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>RBXROAST — Avatar Rating Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#101014;--panel:#191920;--line:#30303b;--muted:#a4a4b5;--ink:#f7f6fb;--purple:#a78bfa;--lime:#c6f36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#39265d 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}.wrap{max-width:1050px;margin:auto;padding:26px 20px 70px}.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px}.brand{font-weight:950;letter-spacing:-1.5px;font-size:23px}.brand span{color:var(--purple)}.pill{border:1px solid #51436c;border-radius:99px;padding:5px 11px;color:#d8caff;font-size:11px;font-weight:800;letter-spacing:1px}.hero{text-align:center;max-width:720px;margin:0 auto 34px}.eyebrow{color:var(--lime);font-weight:850;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(42px,8vw,76px);letter-spacing:-5px;line-height:.98;margin:14px 0}.hero h1 em{font-style:normal;color:var(--purple)}.hero p{color:var(--muted);font-size:16px;margin:16px auto;max-width:540px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.panel{background:linear-gradient(145deg,#1d1d27,#15151b);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 70px #0003}.panel h2{font-size:18px;margin:0 0 5px;letter-spacing:-.4px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.drop{min-height:285px;border:1.5px dashed #555064;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:#111117;cursor:pointer;overflow:hidden;position:relative}.drop.drag{border-color:var(--purple);background:#211a30}.drop img{width:100%;height:285px;object-fit:contain;background:#111117}.drop strong{font-size:15px}.drop small{color:var(--muted)}.upload-icon{font-size:35px;color:var(--purple)}.file{display:none}.actions{display:flex;gap:9px;margin-top:14px}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:850;cursor:pointer;transition:.15s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--lime);color:#171a0d;flex:1}.secondary{background:#292832;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.result{display:flex;flex-direction:column;justify-content:space-between;min-height:390px}.empty{height:100%;min-height:300px;display:grid;place-items:center;text-align:center;color:var(--muted)}.empty b{display:block;color:#dcd9e6;margin-bottom:6px}.scoreline{display:flex;align-items:end;justify-content:space-between;margin:12px 0 20px}.score{font-size:70px;line-height:1;font-weight:950;letter-spacing:-5px}.score span{font-size:23px;color:var(--muted);letter-spacing:0}.rank{font-size:12px;color:var(--lime);font-weight:900;letter-spacing:1.2px;text-align:right}.roast{background:#111117;border:1px solid #383343;border-radius:15px;padding:16px;margin:12px 0 18px}.roast label{color:var(--purple);font-size:10px;font-weight:900;letter-spacing:1.5px}.roast p{font-size:16px;font-weight:750;margin:8px 0 0}.bars{display:grid;gap:12px}.barhead{display:flex;justify-content:space-between;font-size:12px;color:#d6d4df;margin-bottom:5px}.track{height:6px;background:#34323d;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#c6f36b);border-radius:20px;width:0}.footer{text-align:center;color:#777787;font-size:11px;margin-top:30px}.fine{font-size:11px;color:#858494;margin-top:12px}.toast{color:var(--lime);font-size:12px;min-height:18px;margin-top:8px}@media(max-width:720px){.nav{margin-bottom:42px}.layout{grid-template-columns:1fr}.hero h1{letter-spacing:-3px}.result{min-height:350px}.wrap{padding-inline:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="nav"><div class="brand">RBX<span>ROAST</span></div><div class="pill">AVATAR RATING LAB · BETA</div></header>
+<section class="hero"><div class="eyebrow">THE FIT CHECK YOU DIDN'T ASK FOR</div><h1>How cooked is<br>your <em>avatar?</em></h1><p>Drop a screenshot of your Roblox character. Get a score, a style breakdown, and a roast that might actually hurt.</p></section>
+<section class="layout">
+<div class="panel"><h2>01 / Upload your avatar</h2><p class="sub">Use a clear screenshot or avatar image. Your image stays in this browser.</p>
+<label class="drop" id="drop" for="file"><span class="upload-icon" id="uploadIcon">↥</span><strong id="dropTitle">Drop your avatar here</strong><small id="dropHint">or click to browse · PNG / JPG / WEBP</small><img id="preview" alt="Your uploaded Roblox avatar preview" hidden></label>
+<input class="file" id="file" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="actions"><button class="btn primary" id="rate" disabled>RATE MY AVATAR ↗</button><button class="btn secondary" id="clear" type="button">Clear</button></div><div class="toast" id="toast" aria-live="polite"></div><p class="fine">For fun only. This demo uses a playful local rating rubric, not a real AI vision model.</p></div>
+<div class="panel result" aria-live="polite"><div id="empty" class="empty"><div><div style="font-size:38px;margin-bottom:10px">◈</div><b>Your judgement awaits.</b>Upload an avatar to reveal the verdict.</div></div>
+<div id="output" hidden><div class="eyebrow">02 / THE VERDICT</div><div class="scoreline"><div class="score" id="score">—<span>/10</span></div><div class="rank" id="rank">UNRANKED</div></div><div class="roast"><label>THE ROAST</label><p id="roast">—</p></div><div class="bars" id="bars"></div><div class="actions"><button class="btn secondary" id="again" type="button" style="flex:1">ROAST AGAIN ↻</button><button class="btn secondary" id="share" type="button">COPY RESULT</button></div></div></div>
+</section><footer class="footer">RBXROAST · NO ROBLOX LOGIN REQUIRED · BUILT FOR FUN</footer>
+</main>
+<script>
+const fileInput=document.getElementById('file'),drop=document.getElementById('drop'),preview=document.getElementById('preview'),rate=document.getElementById('rate'),clear=document.getElementById('clear'),empty=document.getElementById('empty'),output=document.getElementById('output'),toast=document.getElementById('toast');
+let imageUrl='',lastResult=null;
+const roasts=[
+'This fit looks like the catalog button was pressed with your eyes closed.',
+'Your avatar has the confidence of a limited item and the coordination of a default outfit.',
+'The fit is giving “I got dressed during a lag spike.”',
+'Somewhere, a color wheel just filed a complaint.',
+'You spent Robux to look like the tutorial NPC. Respectfully, how?',
+'This outfit has side-quest energy. The main character is still loading.',
+'Your avatar looks like it got assembled by three people who refuse to communicate.',
+'The accessories are fighting for custody of the outfit.',
+'It is not a fit check. It is a wellness check for your wardrobe.',
+'Bold choices. Not all of them were good, but definitely bold.'
+];
+function loadFile(file){if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)){toast.textContent='Please choose a PNG, JPG, or WEBP image.';return;}if(file.size>8*1024*1024){toast.textContent='That image is over 8 MB. Try a smaller screenshot.';return;}if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=URL.createObjectURL(file);preview.src=imageUrl;preview.hidden=false;document.getElementById('uploadIcon').hidden=true;document.getElementById('dropTitle').hidden=true;document.getElementById('dropHint').hidden=true;rate.disabled=false;toast.textContent='Avatar loaded. Ready for the verdict.';}
+fileInput.addEventListener('change',e=>loadFile(e.target.files[0]));
+['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+function hashImage(){const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=24;c.height=24;ctx.drawImage(preview,0,0,24,24);const d=ctx.getImageData(0,0,24,24).data;let h=2166136261;for(let i=0;i<d.length;i+=4){h^=d[i]+(d[i+1]<<8)+(d[i+2]<<16);h=Math.imul(h,16777619);}return h>>>0;}
+function makeResult(){const h=hashImage();let seed=(h^Date.now())>>>0;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};const score=(3+rand()*6.8).toFixed(1);const labels=['BASICALLY DEFAULT','NPC ENERGY','COOKED BUT RECOVERABLE','DECENT DRIP','FIT CHECK APPROVED','STYLE FINAL BOSS'];const rank=score<4?'NPC ENERGY':score<5.5?'COOKED BUT RECOVERABLE':score<7?'DECENT DRIP':score<8.7?'FIT CHECK APPROVED':'STYLE FINAL BOSS';const roast=roasts[Math.floor(rand()*roasts.length)];const stats=[['Color coordination',Math.round(25+rand()*74)],['Accessory game',Math.round(20+rand()*79)],['Originality',Math.round(25+rand()*74)],['Overall vibe',Math.round(25+rand()*74)]];return{score,rank,roast,stats};}
+function render(){lastResult=makeResult();document.getElementById('score').innerHTML=lastResult.score+'<span>/10</span>';document.getElementById('rank').textContent=lastResult.rank;document.getElementById('roast').textContent=lastResult.roast;document.getElementById('bars').innerHTML=lastResult.stats.map(([n,v])=>'<div><div class="barhead"><span>'+n+'</span><b>'+v+'/100</b></div><div class="track"><div class="fill" style="width:'+v+'%"></div></div></div>').join('');empty.hidden=true;output.hidden=false;toast.textContent='Verdict delivered. Your avatar has been notified (not really).';}
+rate.addEventListener('click',render);document.getElementById('again').addEventListener('click',render);
+document.getElementById('share').addEventListener('click',async()=>{if(!lastResult)return;const text='My RBXROAST score: '+lastResult.score+'/10 — '+lastResult.rank+'. Roast: '+lastResult.roast+' | rbxrost';try{await navigator.clipboard.writeText(text);toast.textContent='Result copied!';}catch{toast.textContent=text;}});
+clear.addEventListener('click',()=>{if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl='';fileInput.value='';preview.removeAttribute('src');preview.hidden=true;document.getElementById('uploadIcon').hidden=false;document.getElementById('dropTitle').hidden=false;document.getElementById('dropHint').hidden=false;rate.disabled=true;empty.hidden=false;output.hidden=true;toast.textContent='Cleared. Fresh start.';lastResult=null;});
+</script>
+</body></html>
